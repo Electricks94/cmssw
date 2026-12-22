@@ -939,6 +939,7 @@ namespace cms::soa {
                 bool OTHER_VIEW_ALIGNMENT_ENFORCEMENT,                                                                 \
                 bool OTHER_RESTRICT_QUALIFY,                                                                           \
                 cms::soa::RangeChecking::Mode OTHER_RANGE_CHECKING>                                                    \
+      SOA_HOST_DEVICE SOA_INLINE                                                                                       \
       ConstViewTemplateFreeParams(ConstViewTemplateFreeParams<OTHER_VIEW_ALIGNMENT,                                    \
         OTHER_VIEW_ALIGNMENT_ENFORCEMENT, OTHER_RESTRICT_QUALIFY, OTHER_RANGE_CHECKING> const& other)                  \
         : ConstViewTemplateFreeParams{other.elements_,                                                                 \
@@ -1114,6 +1115,7 @@ namespace cms::soa {
                 bool OTHER_VIEW_ALIGNMENT_ENFORCEMENT,                                                                 \
                 bool OTHER_RESTRICT_QUALIFY,                                                                           \
                 cms::soa::RangeChecking::Mode OTHER_RANGE_CHECKING>                                                    \
+      SOA_HOST_DEVICE SOA_INLINE                                                                                       \
       ViewTemplateFreeParams(ViewTemplateFreeParams<OTHER_VIEW_ALIGNMENT, OTHER_VIEW_ALIGNMENT_ENFORCEMENT,            \
                                                     OTHER_RESTRICT_QUALIFY, OTHER_RANGE_CHECKING> const& other)        \
       : base_type{other.elements_, _ITERATE_ON_ALL_COMMA(_DECLARE_VIEW_OTHER_MEMBER_LIST, __VA_ARGS__)} {}             \

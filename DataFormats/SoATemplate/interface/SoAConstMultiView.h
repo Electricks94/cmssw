@@ -36,7 +36,16 @@ concept IsValidAViewGetter = std::ranges::sized_range<const Collections> &&
 template <typename ConstView, cms::soa::size_type MaxSize>
 class SoAConstMultiView {
 public:
-  using ConstElement = typename ConstView::const_element;
+  // The same view without range checking, used to read the elements: the global index is checked once in operator[],
+  // and the resulting local index is always within the size given to addView, which is asserted not to exceed the size
+  // of the view. Both views return the same element type.
+  using UncheckedView = typename ConstView::Metadata::TypeOf_Layout::template ConstViewTemplateFreeParams<
+      ConstView::alignment,
+      ConstView::alignmentEnforcement,
+      ConstView::restrictQualify,
+      cms::soa::RangeChecking::disabled>;
+
+  using ConstElement = typename UncheckedView::const_element;
   using size_type = cms::soa::size_type;
   constexpr static cms::soa::RangeChecking::Mode rangeChecking = ConstView::rangeChecking;
 
@@ -152,7 +161,7 @@ private:
     return views_[viewIdx][globalIndex - (viewIdx == 0 ? 0 : offsets_[viewIdx - 1])];
   }
 
-  std::array<ConstView, MaxSize> views_{};
+  std::array<UncheckedView, MaxSize> views_{};
   std::array<size_type, MaxSize> offsets_{};
 
   size_type n_{0};
